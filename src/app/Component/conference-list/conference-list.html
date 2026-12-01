@@ -19,6 +19,7 @@
       @for (c of filteredConferences(); track c.id) {
         @if (c.date > today) {
           <article class="conf-card" (click)="selectedId.set(c.id)">
+
             <h3 class="conf-name">{{ c.title | uppercase }}</h3>
             <p><b>Date :</b> {{ c.date | date: 'dd/MM/yyyy' }}</p>
             <p><b>Lieu :</b> {{ c.place }}</p>
@@ -35,6 +36,6 @@
   }
 
   @if (selectedConference(); as conf) {
-    <app-conference-details [conference]="conf" />
-  }
+  <app-conference-details [conference]="conf" (registered)="register($event)" />
+}
 </section>

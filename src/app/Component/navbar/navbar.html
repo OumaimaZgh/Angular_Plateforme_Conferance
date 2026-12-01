@@ -1,15 +1,15 @@
 <nav class="navbar">
 
-  <a href="#accueil" class="active">Accueil</a>
 
-  <a href="#profil">Profil</a>
 
-  <a href="#conferences">Conférences</a>
+  <a routerLink="/home" routerLinkActive="active">Accueil</a>
 
-  <a href="#amis">Amis</a>
+  <a routerLink="/profile" routerLinkActive="active">Profil</a>
 
-  <a href="#notifications">Notifications</a>
+  <a routerLink="/conflist" routerLinkActive="active">Conférences ({{ length() }})</a>
 
-  <a href="#admin">Admin</a>
+  <a routerLink="/friends" routerLinkActive="active">Amis</a>
+
+  <a routerLink="/notif" routerLinkActive="active">Notifications</a>
 
 </nav>

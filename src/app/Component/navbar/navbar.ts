@@ -1,19 +1,21 @@
-import { Component } from '@angular/core';
-import { signal } from '@angular/core';
-
+import { Component, inject, signal } from '@angular/core';
+import { Confservices } from '../../Services/confservices';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
 export class Navbar {
-  links=signal([
-    {name: 'Home',path:'/home'},
-    {name: 'Profil',path:'/Profile'},
-    {name: 'Conference',path:'/Confs'},
-    {name: 'Friends',path:'/Friends'},
-    {name: 'Detail',path:'/Detail'},
-    {name: 'Notifications',path:'/Notif'}
+  service = inject(Confservices);
+  length = this.service.size;
+
+  links = signal([
+    { name: 'Home', path: '/home' },
+    { name: 'Profil', path: '/Profile' },
+    { name: 'Conference', path: '/Confs' },
+    { name: 'Friends', path: '/friends' },
+    { name: 'Notifications', path: '/Notif' },
   ]);
 }

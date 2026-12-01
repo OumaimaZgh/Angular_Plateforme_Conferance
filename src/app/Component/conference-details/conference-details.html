@@ -11,6 +11,9 @@
       <p><b>Lieu :</b> {{ conference().place }}</p>
       <p><b>Date :</b> {{ conference().date | date: 'dd/MM/yyyy' }}</p>
       <p><b>Participants :</b> {{ conference().nbParticipants }} / {{ conference().maxParticipants }}</p>
+      <button class="btn" [class]="buttonColor()" [disabled]="remaining() === 0" (click)="onRegister()">
+        S'inscrire
+      </button>
     </div>
   </div>
 </section>

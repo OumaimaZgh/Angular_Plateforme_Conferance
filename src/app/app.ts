@@ -11,7 +11,7 @@ import { Footer } from './Component/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Navbar,UserProfile, FriendsList, Notifications, ConferenceList, Footer],
+  imports: [RouterOutlet, Header, Navbar, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
